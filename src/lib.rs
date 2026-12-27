@@ -70,7 +70,9 @@ fn mat_mul(a: &Matrix, b: &Matrix) -> Matrix {
 }
 
 fn mat_scale(a: &Matrix, s: f64) -> Matrix {
-    a.iter().map(|row| row.iter().map(|v| v * s).collect()).collect()
+    a.iter()
+        .map(|row| row.iter().map(|v| v * s).collect())
+        .collect()
 }
 
 fn mat_add(a: &Matrix, b: &Matrix) -> Matrix {
@@ -568,8 +570,16 @@ pub fn liouville_volume(system: &HamiltonianSystem, traj: &Trajectory) -> f64 {
     let qt = &traj.points.last().unwrap().q;
     let pt = &traj.points.last().unwrap().p;
 
-    let r0_sq: f64 = q0.iter().zip(p0.iter()).map(|(q, p)| q * q + p * p).sum::<f64>();
-    let rt_sq: f64 = qt.iter().zip(pt.iter()).map(|(q, p)| q * q + p * p).sum::<f64>();
+    let r0_sq: f64 = q0
+        .iter()
+        .zip(p0.iter())
+        .map(|(q, p)| q * q + p * p)
+        .sum::<f64>();
+    let rt_sq: f64 = qt
+        .iter()
+        .zip(pt.iter())
+        .map(|(q, p)| q * q + p * p)
+        .sum::<f64>();
 
     if r0_sq.abs() < 1e-15 {
         return 1.0;
@@ -618,7 +628,7 @@ mod tests {
         let omega = SymplecticForm::new(1); // 2D
         let e1 = vec![1.0, 0.0]; // q₁
         let e3 = vec![0.0, 1.0]; // p₁
-        // ω(q₁, p₁) = 1
+                                 // ω(q₁, p₁) = 1
         let prod = omega.symplectic_product(&e1, &e3);
         assert!((prod - 1.0).abs() < 1e-12);
     }
@@ -641,8 +651,14 @@ mod tests {
         let id = mat_identity(2);
         for i in 0..2 {
             for j in 0..2 {
-                assert!((product[i][j] - id[i][j]).abs() < 1e-6, 
-                    "Product[{}][{}] = {} != {}", i, j, product[i][j], id[i][j]);
+                assert!(
+                    (product[i][j] - id[i][j]).abs() < 1e-6,
+                    "Product[{}][{}] = {} != {}",
+                    i,
+                    j,
+                    product[i][j],
+                    id[i][j]
+                );
             }
         }
         // M^{-1} should also be symplectic
@@ -667,7 +683,11 @@ mod tests {
         let max_drift = drain.iter().map(|d| d.abs()).fold(0.0_f64, f64::max);
         let h0 = sys.energy(&join_state(&traj.points[0].q, &traj.points[0].p));
         let relative_drift = max_drift / h0;
-        assert!(relative_drift < 1e-4, "Relative energy drift {} too large", relative_drift);
+        assert!(
+            relative_drift < 1e-4,
+            "Relative energy drift {} too large",
+            relative_drift
+        );
     }
 
     #[test]
@@ -776,7 +796,11 @@ mod tests {
 
         // After one period (≈ 2π), should return close to (1, 0)
         let last = traj.points.last().unwrap();
-        assert!((last.q[0] - 1.0).abs() < 0.01, "q = {} should be ≈ 1", last.q[0]);
+        assert!(
+            (last.q[0] - 1.0).abs() < 0.01,
+            "q = {} should be ≈ 1",
+            last.q[0]
+        );
         assert!(last.p[0].abs() < 0.01, "p = {} should be ≈ 0", last.p[0]);
     }
 
@@ -793,7 +817,11 @@ mod tests {
         let max_drift = drain.iter().map(|d| d.abs()).fold(0.0_f64, f64::max);
         let h0 = sys.energy(&join_state(&traj.points[0].q, &traj.points[0].p));
 
-        assert!(max_drift / h0 < 1e-5, "2D energy drift too large: {}", max_drift / h0);
+        assert!(
+            max_drift / h0 < 1e-5,
+            "2D energy drift too large: {}",
+            max_drift / h0
+        );
     }
 
     #[test]
