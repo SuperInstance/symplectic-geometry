@@ -113,3 +113,13 @@ fn unusable_input_is_an_error() {
     assert!(SymplecticForm::new(usize::MAX).is_err());
     assert!(SymplecticMatrix::from_hamiltonian(&vec![vec![f64::INFINITY; 2]; 2]).is_err());
 }
+
+#[test]
+fn an_empty_trajectory_drains_nothing() {
+    let sys = HamiltonianSystem::new(vec![vec![1.0, 0.0], vec![0.0, 1.0]], vec![1.0], vec![0.0]);
+    let none = Trajectory {
+        points: vec![],
+        times: vec![],
+    };
+    assert!(energy_drain(&sys, &none).is_empty());
+}

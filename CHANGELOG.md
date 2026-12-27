@@ -8,6 +8,7 @@ Fixed
 - `liouville_volume` returned a ratio of distances, not a volume.
 - A matrix of NaN passed `is_symplectic`.
 - Bad sizes or numbers could panic or give quiet nonsense.
+- `energy_drain` panicked on an empty trajectory.
 
 Changed
 - `symplectic_error` and `liouville_volume` take a matrix; `step_matrix` gives the matrix of a step.

@@ -523,7 +523,10 @@ fn join_state(q: &Vector, p: &Vector) -> Vector {
 
 /// Compute energy drain H(t) − H(0) over a trajectory.
 pub fn energy_drain(system: &HamiltonianSystem, traj: &Trajectory) -> Vec<f64> {
-    let h0 = system.energy(&join_state(&traj.points[0].q, &traj.points[0].p));
+    let Some(first) = traj.points.first() else {
+        return Vec::new();
+    };
+    let h0 = system.energy(&join_state(&first.q, &first.p));
     traj.points
         .iter()
         .map(|pt| {
